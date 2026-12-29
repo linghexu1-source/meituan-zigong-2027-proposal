@@ -90,7 +90,7 @@ body.mode-deck .scene.active .s5 { transition-delay: 0.38s; }
 .scene::-webkit-scrollbar-thumb { background: rgba(255, 209, 0, 0.35); border-radius: 99px; }
 
 /* ================= MOBILE / SCROLL EDITORIAL MODE (100% crisp & readable on phones!) ================= */
-body.mode-scroll { overflow-x: clip; overflow-y: auto; }
+body.mode-scroll { height: auto !important; min-height: 100%; overflow-x: clip; overflow-y: visible !important; }
 body.mode-scroll #deck { position: relative; width: 100%; padding-top: 50px; }
 body.mode-scroll .scene {
   position: relative; width: 100%; min-height: auto; scroll-margin-top: 52px;
@@ -289,6 +289,10 @@ body.mode-scroll #mobileNav { display: flex; }
   perspective: 1400px; display: flex; align-items: center; justify-content: center;
   overflow: hidden; margin-bottom: 16px;
 }
+.cf-info-bar {
+  padding: 16px 22px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+}
+.cf-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .cf-item {
   position: absolute; width: min(560px, 68vw); height: clamp(270px, 36vh, 345px);
   border-radius: 14px; overflow: hidden; cursor: pointer;
@@ -449,6 +453,10 @@ body.mode-scroll #mobileNav { display: flex; }
 .mx-col { transition: opacity 0.3s, background 0.3s; }
 .mx-dim { opacity: 0.28; }
 .mx-hl { background: rgba(255, 209, 0, 0.22); font-weight: 700; }
+.mx-mobile-cards { display: none; flex-direction: column; gap: 12px; }
+.mx-mcard { background: rgba(255,255,255,0.9); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.mx-mrow { display: flex; gap: 10px; align-items: flex-start; padding: 7px 8px; border-radius: 6px; margin-top: 6px; transition: opacity 0.25s, background 0.25s; }
+.mx-mtag { font-family: var(--f-num); font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
 
 /* ================= SCENE 14: PIPELINE & 12-DAY SPRINT ================= */
 .tl-row {
@@ -550,27 +558,75 @@ body.mode-scroll #mobileNav { display: flex; }
 
 /* ================= MOBILE & TABLET CRYSTAL-CLEAR BREAKPOINTS ================= */
 @media (max-width: 959px), (max-aspect-ratio: 115/100) {
-  .scene-inner { padding: 26px 18px 34px; min-height: auto; justify-content: flex-start; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  .scene-inner { padding: 22px 16px 32px; min-height: auto; justify-content: flex-start; }
+  .sc-head { margin-bottom: 12px; gap: 10px; }
+  .sc-h2 { font-size: 21px; line-height: 1.28; }
+  .sc-sub { font-size: 13.5px; line-height: 1.55; }
+  .sc-rule { margin-bottom: 14px; }
+
+  /* Hide desktop-only hints & mode toggle on true phones */
+  .desktop-only { display: none !important; }
+  #mobileModeToggle { display: none !important; }
+
+  /* Full-bleed vertical mobile hero */
+  #sc0 .scene-inner { min-height: calc(100svh - 52px); justify-content: center; gap: 20px; padding-top: 18px; padding-bottom: 24px; }
+  .hero-pillar { width: 5px; }
+  .hero-title-main { font-size: 30px; line-height: 1.15; }
+  .hero-title-gold { font-size: 42px; line-height: 1.12; }
+  .hero-hud-card { padding: 16px 16px; }
+  .hero-cta-row { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important; margin-top: 18px !important; }
+  .hero-cta-row .btn-gold { grid-column: 1 / -1; width: 100%; padding: 13px 18px; font-size: 15px; }
+  .hero-cta-row .btn-ghost { width: 100%; padding: 10px 10px; font-size: 13px; }
+
+  /* Clean 1-column / 2-column mobile stacks */
   .hero-grid, .bento-top, .ip-arena, .portal-3, .mon-body, .bp-layout, .dec-layout, .lb-box,
-  .grid-2-resp, .grid-3-resp, .chk-grid-resp { grid-template-columns: 1fr !important; }
-  .metric-grid { grid-template-columns: repeat(2, 1fr) !important; }
-  .landmark-grid6, .flip-grid { grid-template-columns: 1fr !important; }
+  .grid-2-resp, .grid-3-resp, .chk-grid-resp, .cf-info-bar { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .metric-grid, .stat-4, .pouch-pills { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+  .m-card { padding: 14px 14px; }
+  .landmark-grid6, .flip-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
   .ov-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .ip-vs-badge { display: none !important; }
-  .cf-stage { height: 290px; }
-  .cf-item { width: 84vw; height: 250px; }
-  .rift-wrap { height: 280px; }
-  .bp-viewport { height: 310px; }
-  .phy-stage { height: 310px; }
-  .flip-wrap { height: 208px; }
-  .cal-rail { grid-template-columns: repeat(3, 1fr) !important; row-gap: 16px; }
+
+  /* Segmented tab bars full-width & easy to tap */
+  .seg-tabs { width: 100%; justify-content: space-between; }
+  .seg-btn { flex: 1; text-align: center; padding: 8px 8px; font-size: 12.5px; }
+
+  /* S04 3D Coverflow mobile framing */
+  .cf-stage { height: 245px; margin-bottom: 12px; }
+  .cf-item { width: 86vw; height: 225px; }
+  .cf-info-bar { padding: 14px 16px; }
+  .cf-actions { display: grid; grid-template-columns: 1fr 1.2fr 1fr; width: 100%; }
+  .cf-actions button { padding: 9px 6px !important; font-size: 12.5px !important; }
+
+  /* S06 Song Rift & S09 3D Blueprint & S11 Physics heights tuned for vertical phones */
+  .rift-wrap { height: 250px; }
+  .rift-handle { width: 42px; height: 42px; font-size: 14px; }
+  .bp-viewport { height: 295px; }
+  .phy-stage { height: 320px; }
+
+  /* S07 / S10 / S12 Director Monitor mobile 16:9 screen */
+  .mon-topbar { padding: 10px 12px; font-size: 11px; gap: 8px; }
+  .mon-screen { min-height: 0; aspect-ratio: 16 / 9; }
+  .mon-shots { grid-template-columns: repeat(3, 1fr) !important; padding: 10px 12px; }
+
+  /* S10 3D Flip Q&A generous height so zero back-face clipping */
+  .flip-wrap { height: 236px; }
+  .flip-face { padding: 14px 15px; }
+
+  /* S13 Mobile native stacked decision cards instead of horizontal scroll table */
+  .mx-scroll { display: none !important; }
+  .mx-mobile-cards { display: flex !important; }
+
+  /* S15 Calendar rail & focus alignment */
+  .cal-rail { grid-template-columns: repeat(3, 1fr) !important; row-gap: 14px; }
   .cal-rail::before { display: none; }
-  .mx-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .mx-table { min-width: 560px; }
-  .mon-shots { grid-template-columns: repeat(3, 1fr) !important; }
-  .sc-h2 { font-size: 24px; }
-  .hero-title-main { font-size: 34px; }
-  .hero-title-gold { font-size: 44px; }
+  .cal-focus-box { text-align: left !important; width: 100%; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px; }
+
+  /* Lightbox mobile full-screen sheet */
+  #lightbox { padding: 14px; align-items: flex-end; }
+  .lb-box { max-height: 90vh; overflow-y: auto; }
+  .lb-box img { max-height: 220px !important; min-height: 180px !important; }
 }
 
 </style>
@@ -610,8 +666,8 @@ body.mode-scroll #mobileNav { display: flex; }
           <span style="font-size:13.5px;font-weight:700;letter-spacing:0.6px;">美团文旅景区部 × 四川自贡中华彩灯大世界</span>
         </div>
         <div style="display:flex;align-items:center;gap:14px;">
-          <span class="px-font" style="font-size:12px;color:rgba(255,209,0,0.85);background:rgba(255,209,0,0.1);border:1px solid rgba(255,209,0,0.28);padding:5px 12px;border-radius:999px;">✦ 点击夜空放飞 2027 祈福孔明灯</span>
-          <span class="num" style="font-size:clamp(28px,3.2vw,44px);font-weight:900;color:var(--y);letter-spacing:2px;">2027</span>
+          <span class="px-font desktop-only" style="font-size:12px;color:rgba(255,209,0,0.85);background:rgba(255,209,0,0.1);border:1px solid rgba(255,209,0,0.28);padding:5px 12px;border-radius:999px;">✦ 点击夜空放飞 2027 祈福孔明灯</span>
+          <span class="num" style="font-size:clamp(26px,3.2vw,44px);font-weight:900;color:var(--y);letter-spacing:2px;">2027</span>
         </div>
       </div>
 
@@ -627,7 +683,7 @@ body.mode-scroll #mobileNav { display: flex; }
           <p class="stagger s3" style="font-size:14px;color:#AEB8CA;margin-top:8px;line-height:1.6;">
             三套独立创意宇宙（A 宋韵破壁 · B 3D蓝图科普 · C 新春好运烟花），一套可控工业级交付路径。
           </p>
-          <div class="stagger s4" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;">
+          <div class="stagger s4 hero-cta-row" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;">
             <button class="btn-gold" onclick="goScene(1)">开启沉浸式提案路演 →</button>
             <button class="btn-ghost" onclick="launchHeroLantern()">🏮 放飞一盏 2027 福灯</button>
             <button class="btn-ghost" onclick="toggleOverview()">▦ 16幕全局导览</button>
@@ -663,7 +719,7 @@ body.mode-scroll #mobileNav { display: flex; }
         </div>
       </div>
 
-      <div class="stagger s5" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#9DA8BC;pointer-events:auto;">
+      <div class="stagger s5 desktop-only" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#9DA8BC;pointer-events:auto;">
         <span>2026.12 商业提案 ｜ 电脑端支持 ← → 滚轮 / F全屏 / O导览 / P提词 ｜ 手机端自动高清竖屏阅读</span>
         <span class="num" style="color:var(--y);font-weight:800;">SCENE 01 / 16</span>
       </div>
@@ -730,7 +786,7 @@ body.mode-scroll #mobileNav { display: flex; }
         <div>
           <div class="sc-kicker">02 / DUAL IP HOLOGRAPHIC SYNERGY</div>
           <h2 class="sc-h2">一只负责傲娇反转，一只负责把旅程安排妥当</h2>
-          <p class="sc-sub">国民级国漫情绪势能 × 美团本地生活服务心智（移动鼠标体验 3D 全息卡面；点击右侧美团神器胶囊预览植入剧情）。</p>
+          <p class="sc-sub">国民级国漫情绪势能 × 美团本地生活服务心智（点击美团神器胶囊，预览权益如何自然融入剧情）。</p>
         </div>
         <div class="num" style="font-size:13px;font-weight:800;color:#8D97AB;">03 / 16</div>
       </div>
@@ -799,7 +855,7 @@ body.mode-scroll #mobileNav { display: flex; }
       <!-- View A: 3D Curved Coverflow -->
       <div id="lmViewCF" class="stagger s2">
         <div class="cf-stage" id="cfStage"></div>
-        <div class="glass" style="padding:16px 22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;">
+        <div class="glass cf-info-bar">
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <span id="cfStat" style="background:var(--y);color:var(--ink);font-size:12px;font-weight:800;padding:4px 12px;border-radius:4px;"></span>
@@ -808,7 +864,7 @@ body.mode-scroll #mobileNav { display: flex; }
             </div>
             <p id="cfCraft" style="font-size:13.5px;color:#C4CDDD;line-height:1.58;margin-top:8px;"></p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="cf-actions">
             <button class="btn-ghost" onclick="stepCF(-1)" style="padding:9px 14px;">← 上一地标</button>
             <button class="btn-gold" onclick="openLightbox(cfIndex)" style="padding:9px 16px;font-size:13.5px;">🔍 高清灯箱</button>
             <button class="btn-ghost" onclick="stepCF(1)" style="padding:9px 14px;">下一地标 →</button>
@@ -1270,19 +1326,22 @@ body.mode-scroll #mobileNav { display: flex; }
           </div>
         </div>
 
-        <!-- 对比矩阵 -->
-        <div class="glass mx-scroll" style="padding:14px 18px;">
-          <table class="mx-table">
-            <thead>
-              <tr>
-                <th style="width:110px;text-align:left;color:var(--ink-soft);">评估维度</th>
-                <th class="mx-col mx-A" onclick="goScene(5)" style="background:var(--dark);color:var(--y);cursor:pointer;border-radius:6px 6px 0 0;">A ｜ 宋韵穿越 ↗</th>
-                <th class="mx-col mx-B" onclick="goScene(8)" style="background:#0F2C4C;color:var(--cyan);cursor:pointer;border-radius:6px 6px 0 0;">B ｜ 趣味科普 ↗</th>
-                <th class="mx-col mx-C" onclick="goScene(10)" style="background:var(--red);color:var(--y);cursor:pointer;border-radius:6px 6px 0 0;">C ｜ 新春欢聚 ↗</th>
-              </tr>
-            </thead>
-            <tbody id="matrixBody"></tbody>
-          </table>
+        <!-- 对比矩阵（桌面表格 + 手机原生堆叠卡片） -->
+        <div>
+          <div class="glass mx-scroll" style="padding:14px 18px;">
+            <table class="mx-table">
+              <thead>
+                <tr>
+                  <th style="width:110px;text-align:left;color:var(--ink-soft);">评估维度</th>
+                  <th class="mx-col mx-A" onclick="goScene(5)" style="background:var(--dark);color:var(--y);cursor:pointer;border-radius:6px 6px 0 0;">A ｜ 宋韵穿越 ↗</th>
+                  <th class="mx-col mx-B" onclick="goScene(8)" style="background:#0F2C4C;color:var(--cyan);cursor:pointer;border-radius:6px 6px 0 0;">B ｜ 趣味科普 ↗</th>
+                  <th class="mx-col mx-C" onclick="goScene(10)" style="background:var(--red);color:var(--y);cursor:pointer;border-radius:6px 6px 0 0;">C ｜ 新春欢聚 ↗</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+          <div class="mx-mobile-cards" id="matrixMobileCards"></div>
         </div>
       </div>
     </div>
@@ -1382,7 +1441,7 @@ body.mode-scroll #mobileNav { display: flex; }
             </div>
             <p id="calDesc" style="font-size:13px;color:#C3D4EA;margin-top:5px;line-height:1.5;"></p>
           </div>
-          <div style="text-align:right;">
+          <div class="cal-focus-box" style="text-align:right;">
             <div style="font-size:11px;color:#8CA6C7;">协同运营焦点</div>
             <div id="calFocus" style="font-size:14px;font-weight:800;color:var(--y);margin-top:3px;"></div>
           </div>
@@ -1873,25 +1932,26 @@ function initSongRift() {
       ctx.beginPath(); ctx.ellipse(px + ox, ly, 4.5, 6.5, 0, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Vertical Song Calligraphy Poem (柳永《望海潮》)
+    // Vertical Song Calligraphy Poem (柳永《望海潮》— auto-positioned away from 50% divider on narrow mobile!)
     ctx.save();
+    const isMobScroll = W < 520;
     ctx.fillStyle = 'rgba(24, 22, 18, 0.88)';
-    ctx.font = 'bold ' + Math.max(18, Math.min(28, W * 0.024)) + 'px SimSun, "Songti SC", serif';
+    ctx.font = 'bold ' + (isMobScroll ? 15 : Math.max(18, Math.min(28, W * 0.024))) + 'px SimSun, "Songti SC", serif';
     const lines = ['市列珠玑', '户盈罗绮', '竞豪奢'];
     lines.forEach((ln, ci) => {
-      const cx = W * 0.44 - ci * Math.max(32, W * 0.042);
+      const cx = (isMobScroll ? W * 0.37 : W * 0.44) - ci * (isMobScroll ? 22 : Math.max(32, W * 0.042));
       for (let r = 0; r < ln.length; r++) {
-        ctx.fillText(ln[r], cx, H * 0.24 + r * Math.max(26, H * 0.095));
+        ctx.fillText(ln[r], cx, (isMobScroll ? H * 0.25 : H * 0.24) + r * (isMobScroll ? 20 : Math.max(26, H * 0.095)));
       }
     });
     // Crimson Song seal stamp (朱砂印章)
-    const sx = W * 0.34, sy = H * 0.56;
+    const sx = isMobScroll ? W * 0.26 : W * 0.34, sy = isMobScroll ? H * 0.56 : H * 0.56;
     ctx.fillStyle = '#B4282C';
-    ctx.fillRect(sx, sy, 22, 46);
+    ctx.fillRect(sx, sy, isMobScroll ? 17 : 22, isMobScroll ? 36 : 46);
     ctx.fillStyle = '#F5EFE0';
-    ctx.font = 'bold 12px SimSun, serif';
-    ctx.fillText('望', sx + 5, sy + 18);
-    ctx.fillText('海', sx + 5, sy + 36);
+    ctx.font = 'bold ' + (isMobScroll ? 10 : 12) + 'px SimSun, serif';
+    ctx.fillText('望', sx + 3.5, sy + (isMobScroll ? 14 : 18));
+    ctx.fillText('海', sx + 3.5, sy + (isMobScroll ? 29 : 36));
     ctx.restore();
 
     // Floating gold-ink particles
@@ -1965,8 +2025,8 @@ function initKunpeng3D() {
     const z1 = x * sy + z * cy;
     const y2 = y * cx - z1 * sx;
     const z2 = y * sx + z1 * cx;
-    const fov = Math.min(W, H) * 1.54;
-    const sc = fov / (fov + z2 + 270);
+    const fov = W < 520 ? W * 0.92 : Math.min(W, H) * 1.54;
+    const sc = fov / (fov + z2 + (W < 520 ? 310 : 270));
     return { x: W * 0.5 + x1 * sc, y: H * 0.50 + y2 * sc, z: z2, s: sc };
   }
 
@@ -2154,12 +2214,17 @@ function initFestivePhysics() {
   function resetClouds() {
     score = 0;
     updateLuckHUD();
+    const isNarrow = W < 520;
     clouds = labels.map((lb, idx) => ({
-      x: W * (0.16 + (idx % 3) * 0.34) + (Math.random() - 0.5) * 32,
-      y: H * (0.22 + Math.floor(idx / 3) * 0.28) + (Math.random() - 0.5) * 14,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.32,
-      r: 42, label: lb, alive: true, phase: Math.random() * 6
+      x: isNarrow
+        ? W * (0.27 + (idx % 2) * 0.46) + (Math.random() - 0.5) * 16
+        : W * (0.16 + (idx % 3) * 0.34) + (Math.random() - 0.5) * 32,
+      y: isNarrow
+        ? H * (0.19 + Math.floor(idx / 2) * 0.23) + (Math.random() - 0.5) * 8
+        : H * (0.22 + Math.floor(idx / 3) * 0.28) + (Math.random() - 0.5) * 14,
+      vx: (Math.random() - 0.5) * (isNarrow ? 0.35 : 0.55),
+      vy: (Math.random() - 0.5) * (isNarrow ? 0.22 : 0.32),
+      r: isNarrow ? 28 : 42, label: lb, alive: true, phase: Math.random() * 6
     }));
   }
   resetClouds();
@@ -2237,30 +2302,36 @@ function initFestivePhysics() {
     const sec = now * 0.001;
     ctx.clearRect(0, 0, W, H);
 
-    // Draw floating stress clouds
+    // Draw floating stress clouds (compact 2-col proportions on narrow mobile!)
+    const isNarrow = W < 520;
     for (const c of clouds) {
       if (!c.alive) continue;
-      c.x += c.vx; c.y += c.vy + Math.sin(sec * 2 + c.phase) * 0.18;
-      if (c.x < 68 || c.x > W - 68) c.vx *= -1;
-      if (c.y < 52 || c.y > H - 102) c.vy *= -1;
+      const padX = isNarrow ? 54 : 68;
+      const padBot = isNarrow ? 94 : 102;
+      c.x += c.vx; c.y += c.vy + Math.sin(sec * 2 + c.phase) * 0.16;
+      if (c.x < padX || c.x > W - padX) c.vx *= -1;
+      if (c.y < 46 || c.y > H - padBot) c.vy *= -1;
 
+      const s = isNarrow ? 0.72 : 1.0;
       ctx.save();
-      ctx.fillStyle = 'rgba(32, 42, 62, 0.88)';
-      ctx.strokeStyle = 'rgba(170, 195, 230, 0.55)';
+      ctx.fillStyle = 'rgba(32, 42, 62, 0.90)';
+      ctx.strokeStyle = 'rgba(170, 195, 230, 0.58)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(c.x - 22, c.y + 4, 24, 0, Math.PI * 2);
-      ctx.arc(c.x + 22, c.y + 4, 22, 0, Math.PI * 2);
-      ctx.arc(c.x, c.y - 10, 28, 0, Math.PI * 2);
+      ctx.arc(c.x - 22 * s, c.y + 4 * s, 24 * s, 0, Math.PI * 2);
+      ctx.arc(c.x + 22 * s, c.y + 4 * s, 22 * s, 0, Math.PI * 2);
+      ctx.arc(c.x, c.y - 10 * s, 28 * s, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
 
       ctx.fillStyle = '#E2ECFA';
-      ctx.font = 'bold 13px "Microsoft YaHei", sans-serif';
+      ctx.font = 'bold ' + (isNarrow ? 11.5 : 13) + 'px "Microsoft YaHei", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(c.label, c.x, c.y + 6);
-      ctx.fillStyle = '#FFD100';
-      ctx.font = 'bold 10px Consolas, monospace';
-      ctx.fillText('CLICK TO POP', c.x, c.y + 22);
+      ctx.fillText(c.label, c.x, c.y + (isNarrow ? 4 : 6));
+      if (!isNarrow) {
+        ctx.fillStyle = '#FFD100';
+        ctx.font = 'bold 10px Consolas, monospace';
+        ctx.fillText('CLICK TO POP', c.x, c.y + 22);
+      }
       ctx.restore();
     }
 
@@ -2394,10 +2465,21 @@ function goScene(idx) {
   document.getElementById('overviewModal').classList.remove('open');
 }
 
+function syncMobileNavChip(scIdx) {
+  let activeChip = 0;
+  for (const m of navMap) {
+    if (scIdx >= m.sc) activeChip = m.idx;
+  }
+  const chips = document.querySelectorAll('#mobileNav .mn-chip:not(#mobileModeToggle)');
+  chips.forEach((c, i) => c.classList.toggle('gold', i === activeChip));
+  if (chips[activeChip]) chips[activeChip].scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
+}
+
 function scrollToScene(idx) {
   if (idx < 0 || idx >= scenes.length) return;
   cur = idx;
   updateChrome();
+  syncMobileNavChip(idx);
   document.getElementById('overviewModal').classList.remove('open');
   scenes[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -2412,11 +2494,24 @@ function updateChrome() {
 function nextScene() { if (cur < scenes.length - 1) goScene(cur + 1); }
 function prevScene() { if (cur > 0) goScene(cur - 1); }
 
-// 滚轮进度更新（滚动模式下同步顶部美团黄进度条）
+// 滚轮进度更新 + 手机端滚动自动高亮当前章节胶囊
+const navMap = [
+  { sc: 0, idx: 0 }, { sc: 1, idx: 1 }, { sc: 2, idx: 2 }, { sc: 3, idx: 3 },
+  { sc: 5, idx: 4 }, { sc: 8, idx: 5 }, { sc: 10, idx: 6 },
+  { sc: 12, idx: 7 }, { sc: 13, idx: 8 }, { sc: 14, idx: 9 }
+];
 window.addEventListener('scroll', () => {
   if (!document.body.classList.contains('mode-scroll')) return;
   const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   document.getElementById('topProgress').style.width = Math.max(5, Math.min(100, (window.scrollY / maxS) * 100)) + '%';
+  let activeChip = 0;
+  for (const m of navMap) {
+    const r = scenes[m.sc].getBoundingClientRect();
+    if (r.top <= 120) activeChip = m.idx;
+  }
+  const chips = document.querySelectorAll('#mobileNav .mn-chip:not(#mobileModeToggle)');
+  chips.forEach((c, i) => c.classList.toggle('gold', i === activeChip));
+  if (chips[activeChip]) chips[activeChip].scrollIntoView({ inline: 'center', behavior: 'auto', block: 'nearest' });
 }, { passive: true });
 
 // 桌面端键盘与平滑滚轮控制
@@ -2547,18 +2642,26 @@ function initLandmarks() {
     </div>
   `).join('');
   updateCF();
+  // Mobile thumb-swipe support for 3D Coverflow
+  let cfStartX = 0;
+  cf.addEventListener('touchstart', (e) => { cfStartX = e.touches[0].clientX; }, { passive: true });
+  cf.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - cfStartX;
+    if (Math.abs(dx) > 40) stepCF(dx < 0 ? 1 : -1);
+  }, { passive: true });
 }
 function clickCF(i) { if (i === cfIndex) openLightbox(i); else { cfIndex = i; updateCF(); } }
 function stepCF(delta) { cfIndex = (cfIndex + delta + DATA.scenic6.length) % DATA.scenic6.length; updateCF(); }
 function updateCF() {
   const n = DATA.scenic6.length;
+  const stepX = window.innerWidth < 600 ? Math.round(window.innerWidth * 0.68) : 260;
   for (let i = 0; i < n; i++) {
     let diff = i - cfIndex;
     if (diff > n / 2) diff -= n;
     if (diff < -n / 2) diff += n;
     const el = document.getElementById('cf_' + i);
     const abs = Math.abs(diff);
-    const tx = diff * 260;
+    const tx = diff * stepX;
     const tz = -abs * 150;
     const ry = diff * -26;
     const sc = Math.max(0.68, 1 - abs * 0.14);
@@ -2791,6 +2894,14 @@ function initMatrix() {
       <td class="mx-col mx-B" style="text-align:center;">${r[2]}</td>
       <td class="mx-col mx-C" style="text-align:center;">${r[3]}</td>
     </tr>
+  `).join('');
+  document.getElementById('matrixMobileCards').innerHTML = rows.map(r => `
+    <div class="mx-mcard">
+      <div style="font-size:14px;font-weight:900;color:var(--red);margin-bottom:4px;">${r[0]}</div>
+      <div class="mx-mrow mx-col mx-A" onclick="goScene(5)" style="background:rgba(18,21,28,0.06);"><span class="mx-mtag" style="background:var(--dark);color:var(--y);">A 宋韵</span><span style="font-size:13px;line-height:1.45;">${r[1].replace(/<br\/>/g,' · ')}</span></div>
+      <div class="mx-mrow mx-col mx-B" onclick="goScene(8)" style="background:rgba(2,132,199,0.07);"><span class="mx-mtag" style="background:#0F2C4C;color:var(--cyan);">B 科普</span><span style="font-size:13px;line-height:1.45;">${r[2].replace(/<br\/>/g,' · ')}</span></div>
+      <div class="mx-mrow mx-col mx-C" onclick="goScene(10)" style="background:rgba(180,40,44,0.07);"><span class="mx-mtag" style="background:var(--red);color:var(--y);">C 新春</span><span style="font-size:13px;line-height:1.45;">${r[3].replace(/<br\/>/g,' · ')}</span></div>
+    </div>
   `).join('');
   renderRadar('all');
 }
